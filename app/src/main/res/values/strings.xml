@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Ms Finance</string>
+    <string name="shortcut_add_transaction">Add Transaction</string>
+    <string name="shortcut_add_transaction_long">Add a new income or expense</string>
+    <string name="shortcut_cash_counter">Cash Counter</string>
+    <string name="shortcut_cash_counter_long">Open Cash Counter</string>
+    <string name="shortcut_shopping_list">Shopping List</string>
+    <string name="shortcut_shopping_list_long">Open Shopping List</string>
+</resources>

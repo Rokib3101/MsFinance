@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_transaction"
+        android:enabled="true"
+        android:icon="@drawable/ic_app_icon"
+        android:shortcutShortLabel="@string/shortcut_add_transaction"
+        android:shortcutLongLabel="@string/shortcut_add_transaction_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rokib3101.msfinance"
+            android:targetClass="com.rokib3101.msfinance.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="cash_counter"
+        android:enabled="true"
+        android:icon="@drawable/ic_app_icon"
+        android:shortcutShortLabel="@string/shortcut_cash_counter"
+        android:shortcutLongLabel="@string/shortcut_cash_counter_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rokib3101.msfinance"
+            android:targetClass="com.rokib3101.msfinance.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="shopping_list"
+        android:enabled="true"
+        android:icon="@drawable/ic_app_icon"
+        android:shortcutShortLabel="@string/shortcut_shopping_list"
+        android:shortcutLongLabel="@string/shortcut_shopping_list_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rokib3101.msfinance"
+            android:targetClass="com.rokib3101.msfinance.MainActivity" />
+    </shortcut>
+</shortcuts>

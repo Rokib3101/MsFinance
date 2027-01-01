@@ -16,7 +16,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ExpressionParserTest {
-    private fun eval(s: String, base: Double? = null) = ExpressionParser.evaluate(s, base)
+    private fun eval(s: String) = ExpressionParser.evaluate(s)
 
     @Test fun precedence() = assertEquals(14.0, eval("2+3*4")!!, 0.0)
     @Test fun parentheses() = assertEquals(20.0, eval("(2+3)*4")!!, 0.0)
@@ -27,7 +27,6 @@ class ExpressionParserTest {
     @Test fun blankIsZero() = assertEquals(0.0, eval("  ")!!, 0.0)
     @Test fun divisionByZeroIsInvalid() = assertNull(eval("5/0"))
     @Test fun garbageIsInvalid() { assertNull(eval("2++")); assertNull(eval("abc")); assertNull(eval("(2+3")); assertNull(eval("1.2.3")) }
-    @Test fun relativeToBase() { assertEquals(1500.0, eval("+500", 1000.0)!!, 0.0); assertEquals(800.0, eval("-200", 1000.0)!!, 0.0) }
     @Test fun absoluteIgnoresBase() = assertEquals(300.0, eval("300", 1000.0)!!, 0.0)
     @Test fun negativeBase() = assertEquals(-600.0, eval("-100", -500.0)!!, 0.0)
     @Test fun isExpression() {

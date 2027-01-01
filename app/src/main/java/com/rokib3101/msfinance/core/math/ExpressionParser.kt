@@ -31,16 +31,10 @@ object ExpressionParser {
     /**
      * Evaluates [input]. Blank input is 0. Returns null when the text is not a valid expression
      * or the result is not finite (e.g. division by zero).
-     *
-     * If [base] is given and the expression starts with + or -, the expression is relative to
-     * [base] ("+500" with base 1000 gives 1500). Used by the asset calculator.
      */
-    fun evaluate(input: String, base: Double? = null): Double? {
-        var s = normalize(input)
+    fun evaluate(input: String): Double? {
+        val s = normalize(input)
         if (s.isEmpty()) return 0.0
-        if (base != null && (s[0] == '+' || s[0] == '-')) {
-            s = formatBase(base) + s
-        }
         return try {
             val p = Parser(s)
             val v = p.parseExpression()
@@ -50,9 +44,6 @@ object ExpressionParser {
             null
         }
     }
-
-    private fun formatBase(base: Double): String =
-        java.math.BigDecimal.valueOf(base).toPlainString()
 
     private class Parser(private val s: String) {
         private var pos = 0

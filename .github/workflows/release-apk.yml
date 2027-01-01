@@ -18,17 +18,30 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build release APK
+      - name: Decode release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > app/release.keystore
-            sh gradlew testDebugUnitTest assembleRelease
-          else
-            echo "::warning::KEYSTORE_BASE64 secret is not set, so the APK is unsigned and cannot be installed."
-            sh gradlew testDebugUnitTest assembleRelease -PRELEASE_STORE_FILE=
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::KEYSTORE_BASE64 Actions secret is not set."
+            exit 1
           fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > app/release.keystore
+          test -s app/release.keystore
+      - name: Build and sign release APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::KEYSTORE_PASSWORD or KEY_PASSWORD Actions secret is not set."
+            exit 1
+          fi
+          sh gradlew testDebugUnitTest assembleRelease \
+            -PRELEASE_STORE_FILE=release.keystore \
+            -PRELEASE_STORE_PASSWORD="$KEYSTORE_PASSWORD" \
+            -PRELEASE_KEY_ALIAS=msfiles \
+            -PRELEASE_KEY_PASSWORD="$KEY_PASSWORD"
       - uses: actions/upload-artifact@v4
         with:
           name: MsFinance-release-apk

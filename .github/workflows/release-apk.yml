@@ -24,10 +24,10 @@ jobs:
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > app/release.keystore
-            sh gradlew testReleaseUnitTest assembleRelease
+            sh gradlew testDebugUnitTest assembleRelease
           else
             echo "::warning::KEYSTORE_BASE64 secret is not set, so the APK is unsigned and cannot be installed."
-            sh gradlew testReleaseUnitTest assembleRelease -PRELEASE_STORE_FILE=
+            sh gradlew testDebugUnitTest assembleRelease -PRELEASE_STORE_FILE=
           fi
       - uses: actions/upload-artifact@v4
         with:

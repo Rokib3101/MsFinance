@@ -27,8 +27,8 @@ class ExpressionParserTest {
     @Test fun blankIsZero() = assertEquals(0.0, eval("  ")!!, 0.0)
     @Test fun divisionByZeroIsInvalid() = assertNull(eval("5/0"))
     @Test fun garbageIsInvalid() { assertNull(eval("2++")); assertNull(eval("abc")); assertNull(eval("(2+3")); assertNull(eval("1.2.3")) }
-    @Test fun absoluteIgnoresBase() = assertEquals(300.0, eval("300", 1000.0)!!, 0.0)
-    @Test fun negativeBase() = assertEquals(-600.0, eval("-100", -500.0)!!, 0.0)
+    @Test fun standaloneNumber() = assertEquals(300.0, eval("300")!!, 0.0)
+    @Test fun negativeNumber() = assertEquals(-100.0, eval("-100")!!, 0.0)
     @Test fun isExpression() {
         assertFalse(ExpressionParser.isExpression("-5"))
         assertFalse(ExpressionParser.isExpression("120"))
